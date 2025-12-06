@@ -1,0 +1,46 @@
+/* Main container for the horizontal scroll */
+.collections-container {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 2.5rem;
+    /* Hide the scrollbar for a cleaner look */
+    scrollbar-width: none; /* For Firefox */
+    -ms-overflow-style: none;  /* For Internet Explorer and Edge */
+}
+
+.collections-container::-webkit-scrollbar {
+    display: none; /* For Chrome, Safari, and Opera */
+}
+
+/* Each individual item in the collection */
+.collection-item {
+    flex-shrink: 0;
+    width: 280px; /* Controls the width of the card */
+    margin-right: 1.5rem; /* Space between cards */
+}
+
+/* The image itself */
+.collection-image {
+    width: 100%;
+    height: 420px; /* Controls the height (length) of the image */
+    object-fit: cover; /* Ensures the image fills the space without stretching */
+}
+
+/* The container for the text below the image */
+.collection-text {
+    padding-top: 1rem;
+}
+
+/* The name of the collection item */
+.collection-name {
+    font-size: 1.25rem; /* 20px */
+    font-weight: 700; /* bold */
+    letter-spacing: 0.05em;
+    color: #232528; /* light gray */
+}
+
+/* The price text */
+.collection-rate {
+    font-size: 1.125rem; /* 18px */
+    color: #15171a; /* medium gray */
+}

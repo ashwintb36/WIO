@@ -1,0 +1,358 @@
+/* --- Admin.css (Corrected and Final Version) --- */
+/* This file styles the entire admin dashboard for a consistent dark theme. */
+
+/* Main Layout */
+.admin-layout {
+    display: flex;
+    background-color: #111111; /* Main dark background */
+    color: #f3f4f6; /* Default text color (light gray) */
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: 260px;
+    background-color: #1A1A1A; /* Slightly lighter dark for sidebar */
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #2d2d2d;
+    transition: width 0.3s ease;
+}
+
+.sidebar-logo {
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    color: #a1a1aa; /* Medium gray for inactive links */
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.2s, color 0.2s;
+    white-space: nowrap;
+}
+
+.sidebar-nav a:hover {
+    background-color: #27272a;
+    color: #ffffff;
+}
+
+.sidebar-nav a.active {
+    background-color: #bc8f70; /* Main accent color */
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar-nav .menu-icon {
+    margin-right: 1rem;
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-nav .menu-title {
+    font-weight: 500;
+}
+
+/* Main Content Area */
+.admin-main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 260px);
+}
+
+.admin-header {
+    background-color: #1A1A1A;
+    border-bottom: 1px solid #2d2d2d;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffffff; /* White text for header */
+}
+
+.admin-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.admin-content {
+    padding: 2rem;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* Dashboard Cards */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.dashboard-card {
+    background-color: #1A1A1A;
+    border: 1px solid #2d2d2d; /* Subtle border */
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.dashboard-card-title {
+    font-size: 1.5rem;
+    color: hsl(240, 6%, 94%); /* Medium gray for titles */
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.dashboard-card-title i {
+    margin-right: 0.75rem;
+}
+
+.dashboard-card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Data Tables */
+.admin-table-container {
+    overflow-x: auto;
+    background-color: #1A1A1A;
+    border-radius: 12px;
+    border: 1px solid #2d2d2d;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid #2d2d2d;
+    white-space: nowrap;
+    color: #f3f4f6; /* Brighter text for table cells */
+}
+
+.admin-table th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #a1a1aa; /* Medium gray for table headers */
+    letter-spacing: 0.05em;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #27272a; /* Hover color for table rows */
+}
+
+.table-image {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Table Text Styles */
+.table-details-name {
+  font-weight: 600;
+  color: #ffffff;
+}
+.table-details-secondary {
+  color: #a1a1aa;
+}
+
+/* --- START: MODIFIED STYLE --- */
+.table-details-meta {
+  font-size: 1.5rem; /* Increased from 0.875rem */
+  color: #a1a1aa;   /* Brightened color from #6b7280 */
+}
+/* --- END: MODIFIED STYLE --- */
+
+
+/* Status Badges */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-booked { background-color: #3b82f6; color: white; }
+.status-shipped { background-color: #f59e0b; color: white; }
+.status-returned { background-color: #10b981; color: white; }
+.status-available { background-color: #10b981; color: white; }
+.status-maintenance { background-color: #f59e0b; color: white; }
+
+/* Action Buttons */
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin: 0 0.5rem;
+    color: #a1a1aa; /* Medium gray for icons */
+    transition: color 0.2s;
+    font-size: 1rem;
+}
+
+.action-btn:hover {
+    color: #ffffff;
+}
+
+.action-btn.delete:hover {
+    color: #ef4444; /* red-500 */
+}
+
+/* General UI Elements */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.page-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.primary-button {
+    padding: 0.6rem 1.25rem;
+    background-color: #bc8f70; /* Main accent color */
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background-color: #a37750; /* Darker accent on hover */
+}
+
+/* Modal Form Styles */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    font-family: 'Poppins', sans-serif;
+}
+
+.modal-content {
+    background-color: #1A1A1A;
+    border: 1px solid #2d2d2d;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 512px;
+    color: white;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-form .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #2d2d2d;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    color: #ffffff; /* THIS IS THE FIX FOR VISIBLE TEXT */
+    font-weight: 500;
+}
+
+.modal-input:focus {
+    outline: none;
+    border-color: #bc8f70;
+    box-shadow: 0 0 0 2px rgba(188, 143, 112, 0.5);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 1rem;
+}
+
+.cancel-button {
+    padding: 0.5rem 1.25rem;
+    background-color: #4b5563;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cancel-button:hover {
+    background-color: #374151;
+}
+
+/* --- START: ADD THESE STYLES FOR THE IMAGE POPUP --- */
+.image-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100; /* Use a high z-index to make sure it's on top */
+  padding: 1rem;
+}
+
+.image-modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.image-modal-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 8px;
+}
+/* --- END: ADD THESE STYLES FOR THE IMAGE POPUP --- */
+
